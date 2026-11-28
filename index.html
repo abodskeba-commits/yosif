@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YOSIF</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111;color:#eee;font-family:Arial}
+header{padding:25px 8%;border-bottom:1px solid #333;color:#d8c39e;font-size:27px;font-weight:bold}
+.hero{padding:85px 8%;background:linear-gradient(130deg,#30271e,#111)}
+small{color:#d8c39e}
+h1{font-size:55px;line-height:1.4}
+p{color:#aaa;line-height:2}
+section{padding:35px 8%}
+h2,h3{color:#d8c39e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
+.card{background:#20201d;padding:24px;border:1px solid #444;border-radius:14px}
+input,textarea{width:100%;padding:14px;margin:10px 0 20px;background:#171717;border:1px solid #555;border-radius:8px;color:white}
+button{padding:14px 22px;background:#d8c39e;color:#111;border:0;border-radius:8px;font-weight:bold}
+footer{text-align:center;padding:30px;border-top:1px solid #333}
+</style>
+</head>
+<body>
+<header>YOSIF.</header>
+<div class="hero">
+<small>IDEAS • PROJECTS • INNOVATION</small>
+<h1>أفكارك الجاية.<br>نسويها حقيقة.</h1>
+<p>مساحة تجمع أفكارك وتساعدك تخطط لمشاريعك وتحول أحلامك إلى واقع.</p>
+<button onclick="document.getElementById('create').scrollIntoView()">ابدأ مشروعك</button>
+</div>
+<section>
+<h2>اكتشف YOSIF</h2>
+<div class="grid">
+<div class="card"><h3>اكتشف الحلول</h3><p>حوّل مشاكلك إلى أفكار وحلول جديدة.</p></div>
+<div class="card"><h3>المشاريع</h3><p>أنشئ مشاريعك وسجل أفكارك وخططك.</p></div>
+<div class="card"><h3>النتائج</h3><p>احسب التكاليف والإيرادات والأرباح المتوقعة.</p></div>
+</div>
+</section>
+<section id="create">
+<h2>أنشئ مشروعك</h2>
+<div class="card">
+<label>اسم المشروع</label>
+<input id="name" placeholder="اكتب اسم مشروعك">
+<label>فكرة المشروع</label>
+<textarea id="idea" placeholder="اشرح فكرتك هنا"></textarea>
+<button onclick="save()">حفظ المشروع</button>
+</div>
+</section>
+<section>
+<h2>مشاريعي</h2>
+<div id="projects"></div>
+</section>
+<section>
+<h2>حاسبة الأرباح</h2>
+<div class="card">
+<label>الإيرادات</label>
+<input id="income" type="number">
+<label>التكاليف</label>
+<input id="cost" type="number">
+<button onclick="calc()">احسب النتيجة</button>
+<h3 id="result"></h3>
+</div>
+</section>
+<footer>YOSIF. — Ideas Become Reality</footer>
+<script>
+function save(){
+let n=document.getElementById('name').value;
+let i=document.getElementById('idea').value;
+if(!n||!i){alert('اكتب الاسم والفكرة أولاً');return}
+let p=JSON.parse(localStorage.getItem('yosif')||'[]');
+p.push({n,i});
+localStorage.setItem('yosif',JSON.stringify(p));
+show();
+document.getElementById('name').value='';
+document.getElementById('idea').value='';
+}
+function show(){
+let p=JSON.parse(localStorage.getItem('yosif')||'[]');
+document.getElementById('projects').innerHTML=p.map(x=>'<div class="card"><h3>'+escapeHTML(x.n)+'</h3><p>'+escapeHTML(x.i)+'</p></div>').join('');
+}
+function escapeHTML(s){
+return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function calc(){
+let a=Number(document.getElementById('income').value);
+let b=Number(document.getElementById('cost').value);
+document.getElementById('result').textContent='النتيجة: '+(a-b).toLocaleString()+'';
+}
+show();
+</script>
+</body>
+</html>
